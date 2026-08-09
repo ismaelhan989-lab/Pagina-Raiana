@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para o amor da minha vida Raiana ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #120014, #3b0738, #18001d);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Tela inicial */
+    .inicio {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      position: relative;
+    }
+
+    .inicio-box {
+      max-width: 600px;
+      animation: aparecer 1.5s ease;
+      z-index: 2;
+    }
+
+    .coracao {
+      font-size: 80px;
+      animation: pulsar 1.5s infinite;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 8vw, 65px);
+      margin-bottom: 15px;
+    }
+
+    .subtitulo {
+      font-size: 18px;
+      color: #ffd9f4;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    button {
+      border: none;
+      padding: 15px 28px;
+      border-radius: 30px;
+      background: #ff4fa3;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      transition: .3s;
+      box-shadow: 0 8px 25px rgba(255, 79, 163, .35);
+    }
+
+    button:hover {
+      transform: scale(1.06);
+      background: #ff78b8;
+    }
+
+    /* Conteúdo */
+    .conteudo {
+      display: none;
+      padding-bottom: 70px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 70px 25px;
+      text-align: center;
+    }
+
+    .titulo {
+      font-size: 35px;
+      margin-bottom: 20px;
+    }
+
+    .texto {
+      color: #ffe8f7;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    /* Carta */
+    .carta {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 25px;
+      padding: 35px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    /* Fotos */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .foto {
+      height: 230px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,.1);
+    }
+
+    .foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .4s;
+    }
+
+    .foto img:hover {
+      transform: scale(1.08);
+    }
+
+    /* Contador */
+    .contador {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .tempo {
+      background: rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 20px;
+      min-width: 110px;
+    }
+
+    .tempo strong {
+      display: block;
+      font-size: 30px;
+      color: #ff76b7;
+    }
+
+    .tempo span {
+      color: #ffd9ee;
+      font-size: 14px;
+    }
+
+    /* Surpresa */
+    .surpresa {
+      margin-top: 30px;
+    }
+
+    #mensagemSurpresa {
+      display: none;
+      margin-top: 25px;
+      font-size: 22px;
+      line-height: 1.7;
+      color: #ffd2ec;
+      animation: aparecer 1s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #dca9cc;
+      font-size: 14px;
+    }
+
+    /* Corações */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      pointer-events: none;
+      animation: subir linear forwards;
+      z-index: 10;
+    }
+
+    @keyframes pulsar {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .carta {
+        padding: 25px 20px;
+      }
+
+      .tempo {
+        min-width: 85px;
+        padding: 15px 10px;
+      }
+
+      .tempo strong {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Tela inicial -->
+  <div class="inicio" id="inicio">
+
+    <div class="inicio-box">
+
+      <div class="coracao">❤️</div>
+
+      <h1>Para você, meu amor</h1>
+
+      <p class="subtitulo">
+        Eu fiz uma pequena surpresa para a pessoa que torna
+        meus dias muito mais especiais.
+      </p>
+
+      <button onclick="abrirPagina()">
+        Abrir minha surpresa 💌
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- Conteúdo principal -->
+  <main class="conteudo" id="conteudo">
+
+    <section>
+
+      <h2 class="titulo">Oi, meu amor ❤️</h2>
+
+      <div class="carta">
+
+        <p class="texto">
+          Eu queria encontrar uma forma diferente de te dizer
+          o quanto você é importante para mim.
+
+          <br><br>
+
+          Desde que você entrou na minha vida, muitos momentos
+          ficaram mais especiais. Seu jeito, seu sorriso e até
+          as pequenas coisas que fazemos juntos significam muito
+          para mim.
+
+          <br><br>
+
+          Talvez eu nem sempre consiga colocar tudo em palavras,
+          mas espero que essa pequena página consiga mostrar
+          pelo menos um pouquinho do que sinto por você.
+
+          <br><br>
+
+          Obrigado por estar comigo. ❤️
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- Fotos -->
+    <section>
+
+      <h2 class="titulo">Nossos momentos 📸</h2>
+
+      <p class="texto">
+        Algumas lembranças que quero guardar para sempre.
+      </p>
+
+      <div class="galeria">
+
+        <!-- Troque os links pelas fotos de vocês -->
+        <div class="foto">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80">
+        </div>
+
+        <div class="foto">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80">
+        </div>
+
+        <div class="foto">
+          <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e7a?auto=format&fit=crop&w=600&q=80">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Contador -->
+    <section>
+
+      <h2 class="titulo">Nosso tempo juntos ⏳❤️</h2>
+
+      <p class="texto">
+        Cada dia ao seu lado é uma lembrança a mais.
+      </p>
+
+      <div class="contador">
+
+        <div class="tempo">
+          <strong id="dias">0</strong>
+          <span>Dias</span>
+        </div>
+
+        <div class="tempo">
+          <strong id="horas">0</strong>
+          <span>Horas</span>
+        </div>
+
+        <div class="tempo">
+          <strong id="minutos">0</strong>
+          <span>Minutos</span>
+        </div>
+
+        <div class="tempo">
+          <strong id="segundos">0</strong>
+          <span>Segundos</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Surpresa -->
+    <section>
+
+      <h2 class="titulo">Tenho uma coisa para te dizer... 💖</h2>
+
+      <button class="surpresa" onclick="mostrarSurpresa()">
+        Clique aqui ❤️
+      </button>
+
+      <p id="mensagemSurpresa">
+        Você é uma das pessoas mais especiais da minha vida.
+        <br>
+        Espero que a gente ainda tenha muitos momentos,
+        risadas, histórias e lembranças para viver juntos.
+        <br><br>
+        Eu te amo. ❤️
+      </p>
+
+    </section>
+
+    <footer>
+      Feito com carinho especialmente para você ❤️
+    </footer>
+
+  </main>
+
+
+  <script>
+
+    /* Abre a página */
+    function abrirPagina() {
+
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("conteudo").style.display = "block";
+
+      criarCoracoes();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+
+    /* 
+       IMPORTANTE:
+       Coloque aqui a data em que vocês começaram a namorar.
+
+       Exemplo:
+       15 de fevereiro de 2026
+    */
+
+    const dataInicio = new Date("2026-07-115T00:00:00");
+
+
+    /* Contador */
+    function atualizarContador() {
+
+      const agora = new Date();
+
+      const diferenca = agora - dataInicio;
+
+      const segundosTotais = Math.floor(diferenca / 1000);
+
+      const dias = Math.floor(segundosTotais / 86400);
+
+      const horas = Math.floor(
+        (segundosTotais % 86400) / 3600
+      );
+
+      const minutos = Math.floor(
+        (segundosTotais % 3600) / 60
+      );
+
+      const segundos =
+        segundosTotais % 60;
+
+
+      document.getElementById("dias").textContent = dias;
+
+      document.getElementById("horas").textContent =
+        String(horas).padStart(2, "0");
+
+      document.getElementById("minutos").textContent =
+        String(minutos).padStart(2, "0");
+
+      document.getElementById("segundos").textContent =
+        String(segundos).padStart(2, "0");
+    }
+
+
+    atualizarContador();
+
+    setInterval(atualizarContador, 1000);
+
+
+    /* Mensagem surpresa */
+    function mostrarSurpresa() {
+
+      const mensagem =
+        document.getElementById("mensagemSurpresa");
+
+      mensagem.style.display = "block";
+
+      criarCoracoes();
+
+    }
+
+
+    /* Corações flutuando */
+    function criarCoracao() {
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.innerHTML =
+        ["❤️","💗","💕","💖","💓"][
+          Math.floor(Math.random() * 5)
+        ];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+      heart.style.fontSize =
+        (Math.random() * 15 + 15) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+
+    function criarCoracoes() {
+
+      for(let i = 0; i < 15; i++) {
+
+        setTimeout(() => {
+          criarCoracao();
+        }, i * 150);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
